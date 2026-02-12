@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine For My Universe ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --rose-red: #ff2d55;
+            --neon-blue: #00f2fe;
+            --soft-pink: #ffb3c1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+            z-index: 10;
+        }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- PAGE 1: HEART BEAT --- */
+        .heart-main {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            background-color: var(--rose-red);
+            transform: rotate(-45deg);
+            animation: heartBeat 1.2s infinite;
+            filter: drop-shadow(0 0 30px var(--rose-red));
+            margin-bottom: 60px;
+        }
+        .heart-main::before, .heart-main::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: var(--rose-red);
+            border-radius: 50%;
+        }
+        .heart-main::before { top: -50px; left: 0; }
+        .heart-main::after { left: 50px; top: 0; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.15); }
+        }
+
+        /* --- PAGE 2: POLAROID SLIDER --- */
+        .photo-slider { 
+            width: 100%; 
+            overflow: hidden; 
+            padding: 30px 0; 
+            white-space: nowrap; 
+            position: relative;
+        }
+        .slider-track { 
+            display: inline-block; 
+            animation: scroll 15s linear infinite; 
+        }
+        .polaroid { 
+            background: white; 
+            padding: 10px 10px 25px 10px; 
+            display: inline-block; 
+            margin: 0 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); 
+            transform: rotate(var(--r)); 
+            vertical-align: middle;
+            transition: 0.3s;
+        }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 100; }
+        .polaroid img { width: 160px; height: 160px; object-fit: cover; border: 1px solid #eee; }
+        .polaroid p { color: #333; font-size: 0.8rem; margin-top: 8px; font-family: 'Dancing Script'; font-weight: bold; }
+        
+        @keyframes scroll { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* --- UI ELEMENTS --- */
+        .typewriter {
+            font-family: 'Dancing Script';
+            font-size: 2.8rem;
+            color: var(--soft-pink);
+            min-height: 1.5em;
+            text-shadow: 0 0 10px var(--rose-red);
+        }
+
+        .btn-glow {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        .btn-glow:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        .gift-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px dashed var(--rose-red);
+            width: 100%;
+            max-width: 380px;
+        }
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .option:hover { background: rgba(255, 45, 85, 0.2); }
+        .selected { background: var(--rose-red) !important; }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container" id="mainContainer">
+        <section id="p1">
+            <div class="heart-main"></div>
+            <h1 id="text1" class="typewriter"></h1>
+            <button class="btn-glow" onclick="movePage(1)">Click me Please ✨</button>
+        </section>
+
+        <section id="p2">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--rose-red);">Our Memories</h2>
+            
+            <div class="photo-slider">
+                <div class="slider-track">
+                    <div class="polaroid" style="--r:-3deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+1"><p>Cantikku ❤️</p></div>
+                    <div class="polaroid" style="--r:2deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+2"><p>Bahagiaku ❤️</p></div>
+                    <div class="polaroid" style="--r:-2deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+3"><p>Favoritku ❤️</p></div>
+                    <div class="polaroid" style="--r:4deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+4"><p>With You ❤️</p></div>
+                    <div class="polaroid" style="--r:-3deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+1"><p>Cantikku ❤️</p></div>
+                    <div class="polaroid" style="--r:2deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+2"><p>Bahagiaku ❤️</p></div>
+                    <div class="polaroid" style="--r:-2deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+3"><p>Favoritku ❤️</p></div>
+                    <div class="polaroid" style="--r:4deg"><img src="https://via.placeholder.com/160x160/ff2d55/fff?text=Foto+4"><p>With You ❤️</p></div>
+                </div>
+            </div>
+
+            <p id="text2" style="margin: 20px; color: #ffccd5; max-width: 500px; font-size: 1.1rem; min-height: 4em;"></p>
+            <button class="btn-glow" onclick="movePage(2)">Next from me ❤️</button>
+        </section>
+
+        <section id="p3">
+            <div class="gift-box">
+                <h3 style="margin-bottom: 20px; color: var(--soft-pink);">Pilih Hadiah Valentine-mu:</h3>
+                <div class="option" onclick="selectGift(this, 'Bucket Bunga & Cokelat')">🌸 Bucket Bunga & Cokelat</div>
+                <div class="option" onclick="selectGift(this, 'Cincin / Perhiasan')">💍 Cincin / Perhiasan</div>
+                <div class="option" onclick="selectGift(this, 'Dinner Romantis')">🍽️ Dinner Romantis</div>
+                <button id="waBtn" class="btn-glow" style="width: 100%; display: none;" onclick="sendWA()">Kirim ke WhatsApp 📲</button>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.8rem; color: #555; cursor:pointer;" onclick="movePage(0)">← Ulangi</p>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // --- PARTICLES CONFIG ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50 },
+                "color": { "value": "#ff2d55" },
+                "shape": { "type": "heart" },
+                "opacity": { "value": 0.4 },
+                "size": { "value": 4 },
+                "move": { "enable": true, "speed": 2, "direction": "top" }
+            }
+        });
+
+        // --- TYPING EFFECT ---
+        function typeWriter(text, id, speed = 70) {
+            let i = 0;
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            function run() {
+                if (i < text.length) {
+                    // Handle <br> tags specially
+                    if (text.substr(i, 4) === '<br>') {
+                        el.innerHTML += '<br>';
+                        i += 4;
+                    } else {
+                        el.innerHTML += text.charAt(i);
+                        i++;
+                    }
+                    setTimeout(run, speed);
+                }
+            }
+            run();
+        }
+
+        window.onload = () => {
+            setTimeout(() => typeWriter("Happy Valentine's Day!<br>My Favorite Person ❤️", "text1"), 500);
+        };
+
+        // --- NAVIGATION ---
+        function movePage(index) {
+            document.getElementById('mainContainer').style.transform = `translateY(-${index * 100}vh)`;
+            if(index === 1) {
+                setTimeout(() => typeWriter("Happy Valentine’s Day, Sayang! Hari ini aku cuma mau bilang terima kasih karena kamu sudah hadir di hidup aku. Aku bersyukur banget bisa bareng sama kamu Aku ga nyangka Bootcamp itu bisa temuin aku dengan wanita yang keren kaya kamu.Aku bangga banget sama kamu, terlepas dari apa pun yang lagi kamu jalani sekarang. Kamu punya cara sendiri buat tetap hebat, dan aku selalu kagum dengan itu. Ingat ya, kamu nggak harus selalu jadi sempurna atau kuat sendirian, karena aku akan selalu ada di sampingmu—baik saat kita lagi tertawa bareng, atau bahkan saat kita cuma diam menikmati kehadiran satu sama lain.", "text2", 40), 900);
+            }
+        }
+
+        // --- GIFT LOGIC ---
+        let choice = "";
+        function selectGift(el, val) {
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            choice = val;
+            document.getElementById('waBtn').style.display = 'block';
+        }
+
+        function sendWA() {
+            const msg = encodeURIComponent(`Halooo ! Aku sudah memilih hadiah Valentine: ${choice}.`);
+            window.open(`https://wa.me/62895350579741?text=${msg}`); // Ganti nomor di sini
+        }
+    </script>
+</body>
+</html>
